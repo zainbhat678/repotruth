@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "goodproject"
+version = "0.1.0"
+description = "Example project for RepoTruth."
+requires-python = ">=3.11,<3.14"
+dependencies = []
+
+[project.scripts]
+goodproject = "goodproject.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/goodproject"]

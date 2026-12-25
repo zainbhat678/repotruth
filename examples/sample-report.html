@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoTruth report — brokenproject</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;
+background:#0f1419;color:#e6edf3}
+main{max-width:920px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 4px}.sub{color:#9fb0c0;margin:0 0 24px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.card{background:#161d26;border:1px solid #26313f;border-radius:10px;
+padding:16px 20px;min-width:130px}
+.card .big{font-size:30px;font-weight:700}.card .label{color:#9fb0c0;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#161d26;border-radius:10px;
+overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #26313f;
+vertical-align:top;font-size:14px}
+th{color:#9fb0c0;font-weight:600}
+.v-VERIFIED{color:#3fb950;font-weight:700}.v-CONTRADICTED{color:#f85149;font-weight:700}
+.v-UNVERIFIED{color:#d29922;font-weight:700}.v-NOT_APPLICABLE{color:#8b98a5;font-weight:700}
+.meta{color:#9fb0c0;font-size:13px;margin-top:24px}
+code{background:#0d1117;padding:1px 5px;border-radius:4px}
+@media(max-width:640px){th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body><main>
+<h1>RepoTruth — brokenproject</h1>
+<p class="sub">Don&rsquo;t trust the README. Verify it.</p>
+<div class="cards">
+<div class="card"><div class="big">42/100</div>
+<div class="label">consistency score</div></div>
+<div class="card"><div class="big">71%</div>
+<div class="label">coverage decided</div></div>
+<div class="card"><div class="big">5</div>
+<div class="label">verified</div></div>
+<div class="card"><div class="big">7</div>
+<div class="label">contradicted</div></div>
+<div class="card"><div class="big">5</div>
+<div class="label">unverified</div></div>
+</div>
+<table><thead><tr><th>Verdict</th><th>Category</th><th>Severity</th>
+<th>Finding</th><th>Evidence</th></tr></thead>
+<tbody><tr><td class="v-VERIFIED">VERIFIED</td><td>repository</td><td>INFO</td><td><strong>README present</strong><br>README found (46 words).</td><td>README.md<br>README present with substantive content</td></tr><tr><td class="v-NOT_APPLICABLE">NOT_APPLICABLE</td><td>repository</td><td>INFO</td><td><strong>Git repository</strong><br>Not a Git repository; commit-based evidence unavailable.</td><td><br></td></tr><tr><td class="v-CONTRADICTED">CONTRADICTED</td><td>docs</td><td>MEDIUM</td><td><strong>README relative links</strong><br>Broken local link: docs/guide.md does not exist.<br>→ Fix the path or add the missing file.</td><td>README.md:6<br>docs/guide.md not found relative to README</td></tr><tr><td class="v-CONTRADICTED">CONTRADICTED</td><td>docs</td><td>MEDIUM</td><td><strong>README images</strong><br>Broken local image: assets/logo.png does not exist.<br>→ Fix the path or add the missing file.</td><td>README.md:6<br>assets/logo.png not found relative to README</td></tr><tr><td class="v-CONTRADICTED">CONTRADICTED</td><td>docs</td><td>MEDIUM</td><td><strong>Referenced paths exist</strong><br>README references `config/settings.toml` but it does not exist.<br>→ Update the documentation or add the path.</td><td>README.md:7<br>config/settings.toml not found</td></tr><tr><td class="v-CONTRADICTED">CONTRADICTED</td><td>docs</td><td>HIGH</td><td><strong>Install command matches package</strong><br>README says `pip install totally-wrong-name` but the package is named &#x27;brokenproject&#x27;.<br>→ Fix the install command or the package name.</td><td>README.md:12<br>package name &#x27;brokenproject&#x27; from pyproject.toml</td></tr><tr><td class="v-NOT_APPLICABLE">NOT_APPLICABLE</td><td>docs</td><td>INFO</td><td><strong>Documented environment variables</strong><br>README documents no environment variables.</td><td><br></td></tr><tr><td class="v-NOT_APPLICABLE">NOT_APPLICABLE</td><td>docs</td><td>INFO</td><td><strong>Code examples</strong><br>README contains no Python code examples.</td><td><br></td></tr><tr><td class="v-VERIFIED">VERIFIED</td><td>packaging</td><td>INFO</td><td><strong>Package metadata</strong><br>Package &#x27;brokenproject&#x27; (version 0.1.0) declared in pyproject.toml.</td><td>pyproject.toml<br>name/version from pyproject.toml</td></tr><tr><td class="v-UNVERIFIED">UNVERIFIED</td><td>packaging</td><td>MEDIUM</td><td><strong>Build backend declared</strong><br>No build backend declared; PEP 517 builds will fall back to legacy setuptools behaviour.<br>→ Declare [build-system] in pyproject.toml.</td><td>pyproject.toml<br></td></tr><tr><td class="v-VERIFIED">VERIFIED</td><td>packaging</td><td>INFO</td><td><strong>Console entry points</strong><br>Console script &#x27;brokenproject&#x27; -&gt; brokenproject.cli:main resolves to a real module defining main().</td><td><br>module found on disk</td></tr><tr><td class="v-VERIFIED">VERIFIED</td><td>packaging</td><td>INFO</td><td><strong>Python version declared</strong><br>requires-python declared: &gt;=3.11,&lt;3.14.</td><td>pyproject.toml<br>declared compatibility (not independently tested by this check)</td></tr><tr><td class="v-VERIFIED">VERIFIED</td><td>cli</td><td>INFO</td><td><strong>Documented CLI program</strong><br>Documented program(s) brokenproject match declared console script(s).</td><td><br>README invocations vs [project.scripts]</td></tr><tr><td class="v-CONTRADICTED">CONTRADICTED</td><td>cli</td><td>HIGH</td><td><strong>Documented CLI options</strong><br>README documents option(s) --turbo-mode for `brokenproject` that do not exist in the argparse implementation.<br>→ Remove the stale option or implement it.</td><td>README.md:18<br>discovered options: --help, --verbose</td></tr><tr><td class="v-CONTRADICTED">CONTRADICTED</td><td>compatibility</td><td>HIGH</td><td><strong>README Python versions</strong><br>README mentions Python 3.8 but requires-python is &#x27;&gt;=3.11,&lt;3.14&#x27;.<br>→ Align the README with requires-python.</td><td>README.md<br>requires-python</td></tr><tr><td class="v-UNVERIFIED">UNVERIFIED</td><td>compatibility</td><td>MEDIUM</td><td><strong>CI Python matrix vs declared</strong><br>No GitHub Actions workflows found, so declared Python compatibility is not evidenced by CI.<br>→ Add CI covering the declared versions.</td><td><br></td></tr><tr><td class="v-UNVERIFIED">UNVERIFIED</td><td>compatibility</td><td>MEDIUM</td><td><strong>CI operating systems vs README</strong><br>README mentions windows but no CI operating-system matrix was found to evidence it.</td><td>README.md<br></td></tr><tr><td class="v-UNVERIFIED">UNVERIFIED</td><td>ci</td><td>MEDIUM</td><td><strong>GitHub Actions workflows</strong><br>No GitHub Actions workflows found.<br>→ Add CI so claims are tested on every change.</td><td><br></td></tr><tr><td class="v-NOT_APPLICABLE">NOT_APPLICABLE</td><td>ci</td><td>INFO</td><td><strong>CI runs the test suite</strong><br>No workflows to inspect.</td><td><br></td></tr><tr><td class="v-NOT_APPLICABLE">NOT_APPLICABLE</td><td>ci</td><td>INFO</td><td><strong>CI builds the package</strong><br>No Python workflows to inspect.</td><td><br></td></tr><tr><td class="v-CONTRADICTED">CONTRADICTED</td><td>tests</td><td>MEDIUM</td><td><strong>Test suite present</strong><br>Python project with no discoverable test files (tests/test_*.py).<br>→ Add a test suite and run it in CI.</td><td><br></td></tr><tr><td class="v-UNVERIFIED">UNVERIFIED</td><td>build</td><td>MEDIUM</td><td><strong>Package builds</strong><br>Build not executed. Static checks cannot prove the package builds.<br><em>Building executes the project&#x27;s build backend, so RepoTruth only does it on explicit request.</em><br>→ repotruth scan . --verify-build</td><td><br></td></tr></tbody></table>
+<p class="meta">Scanned 2026-12-25T10:40:17+00:00 · path <code>/path/to/broken-project</code>
+· commit <code>unknown</code>
+· RepoTruth 0.1.0 · UNVERIFIED means not checked, not passed.
+The score is not a security certification.</p>
+</main></body></html>
+

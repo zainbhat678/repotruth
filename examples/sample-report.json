@@ -1,0 +1,467 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "repotruth",
+    "version": "0.1.0"
+  },
+  "scan": {
+    "timestamp": "2026-12-25T10:40:17+00:00",
+    "duration_seconds": 0.006,
+    "root": "/path/to/good-project",
+    "commit": null
+  },
+  "project": {
+    "name": "goodproject",
+    "kinds": [
+      "python"
+    ],
+    "is_git": false,
+    "truncated_inputs": {
+      "readme": null,
+      "workflows": null
+    },
+    "package": {
+      "name": "goodproject",
+      "version": "0.1.0",
+      "requires_python": ">=3.11,<3.14",
+      "scripts": [
+        "goodproject"
+      ]
+    },
+    "environment": {
+      "python": "3.12.3",
+      "platform": "Linux",
+      "repotruth": "0.1.0"
+    }
+  },
+  "score": {
+    "score": 100.0,
+    "coverage_percent": 93.8,
+    "verified": 15,
+    "contradicted": 0,
+    "unverified": 1,
+    "not_applicable": 6,
+    "formula": "score = 100 * verified / (verified + contradicted); coverage = (verified + contradicted) / (total - not_applicable); unverified never counts as verified"
+  },
+  "summary": {
+    "verified": 15,
+    "contradicted": 0,
+    "unverified": 1,
+    "not_applicable": 6
+  },
+  "checks": [
+    {
+      "check_id": "repo.readme",
+      "title": "README present",
+      "category": "repository",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "README found (47 words).",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "README present with substantive content",
+          "file_path": "README.md",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": "README.md",
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "repo.git",
+      "title": "Git repository",
+      "category": "repository",
+      "verdict": "NOT_APPLICABLE",
+      "severity": "INFO",
+      "message": "Not a Git repository; commit-based evidence unavailable.",
+      "explanation": "",
+      "evidence": [],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "docs.relative_links",
+      "title": "README relative links",
+      "category": "docs",
+      "verdict": "NOT_APPLICABLE",
+      "severity": "INFO",
+      "message": "README contains no local relative links.",
+      "explanation": "",
+      "evidence": [],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "docs.local_images",
+      "title": "README images",
+      "category": "docs",
+      "verdict": "NOT_APPLICABLE",
+      "severity": "INFO",
+      "message": "README contains no local images.",
+      "explanation": "",
+      "evidence": [],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "docs.referenced_paths",
+      "title": "Referenced paths exist",
+      "category": "docs",
+      "verdict": "NOT_APPLICABLE",
+      "severity": "INFO",
+      "message": "README references no repository paths in inline code.",
+      "explanation": "",
+      "evidence": [],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "docs.install_command",
+      "title": "Install command matches package",
+      "category": "docs",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "Documented `pip install goodproject` matches package name 'goodproject'.",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "package name from pyproject.toml",
+          "file_path": "pyproject.toml",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": "README.md",
+      "line_number": 10,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "docs.env_vars",
+      "title": "Documented environment variables",
+      "category": "docs",
+      "verdict": "NOT_APPLICABLE",
+      "severity": "INFO",
+      "message": "README documents no environment variables.",
+      "explanation": "",
+      "evidence": [],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "docs.code_examples",
+      "title": "Code examples",
+      "category": "docs",
+      "verdict": "NOT_APPLICABLE",
+      "severity": "INFO",
+      "message": "README contains no Python code examples.",
+      "explanation": "",
+      "evidence": [],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "packaging.metadata",
+      "title": "Package metadata",
+      "category": "packaging",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "Package 'goodproject' (version 0.1.0) declared in pyproject.toml.",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "name/version from pyproject.toml",
+          "file_path": "pyproject.toml",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": "pyproject.toml",
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "packaging.build_backend",
+      "title": "Build backend declared",
+      "category": "packaging",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "Build backend declared: hatchling.build.",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "build-system.build-backend",
+          "file_path": "pyproject.toml",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": "pyproject.toml",
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "packaging.entry_points",
+      "title": "Console entry points",
+      "category": "packaging",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "Console script 'goodproject' -> goodproject.cli:main resolves to a real module defining main().",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "module found on disk",
+          "file_path": "src/goodproject/cli.py",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "packaging.python_requires",
+      "title": "Python version declared",
+      "category": "packaging",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "requires-python declared: >=3.11,<3.14.",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "declared compatibility (not independently tested by this check)",
+          "file_path": "pyproject.toml",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": "pyproject.toml",
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "cli.documented_program",
+      "title": "Documented CLI program",
+      "category": "cli",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "Documented program(s) goodproject match declared console script(s).",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "README invocations vs [project.scripts]",
+          "file_path": "README.md",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "cli.documented_options",
+      "title": "Documented CLI options",
+      "category": "cli",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "All 2 documented option(s) for `goodproject` exist in the argparse implementation.",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "static AST discovery; dynamic options cannot be ruled out",
+          "file_path": "README.md",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "compatibility.readme_python",
+      "title": "README Python versions",
+      "category": "compatibility",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "README Python claim (3.11, 3.12, 3.13) is consistent with requires-python '>=3.11,<3.14'.",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "consistency only; not a runtime test",
+          "file_path": "pyproject.toml",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "compatibility.ci_python",
+      "title": "CI Python matrix vs declared",
+      "category": "compatibility",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "CI matrix covers all declared Python versions (3.11, 3.12, 3.13).",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "workflow matrices parsed statically; existence does not prove runs passed",
+          "file_path": ".github/workflows",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "compatibility.ci_os",
+      "title": "CI operating systems vs README",
+      "category": "compatibility",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "CI runs on macos, ubuntu, windows, covering the README's operating-system mentions.",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "workflow OS matrices parsed statically",
+          "file_path": ".github/workflows",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "ci.workflows",
+      "title": "GitHub Actions workflows",
+      "category": "ci",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "1 workflow(s) present and structurally sound. (Existence does not prove recent runs passed.)",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "workflow file",
+          "file_path": ".github/workflows/ci.yml",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "ci.runs_tests",
+      "title": "CI runs the test suite",
+      "category": "ci",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "CI runs tests: pytest",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "run commands in workflows",
+          "file_path": ".github/workflows",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "ci.builds_package",
+      "title": "CI builds the package",
+      "category": "ci",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "CI includes a package build/install step.",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "build commands in workflows",
+          "file_path": ".github/workflows",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "tests.discovery",
+      "title": "Test suite present",
+      "category": "tests",
+      "verdict": "VERIFIED",
+      "severity": "INFO",
+      "message": "1 test file(s) discovered.",
+      "explanation": "",
+      "evidence": [
+        {
+          "description": "test files on disk",
+          "file_path": "tests/test_cli.py",
+          "line_number": null,
+          "command": null
+        }
+      ],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "",
+      "execution_status": "static"
+    },
+    {
+      "check_id": "build.package_build",
+      "title": "Package builds",
+      "category": "build",
+      "verdict": "UNVERIFIED",
+      "severity": "MEDIUM",
+      "message": "Build not executed. Static checks cannot prove the package builds.",
+      "explanation": "Building executes the project's build backend, so RepoTruth only does it on explicit request.",
+      "evidence": [],
+      "file_path": null,
+      "line_number": null,
+      "recommendation": "repotruth scan . --verify-build",
+      "execution_status": "not_run"
+    }
+  ]
+}

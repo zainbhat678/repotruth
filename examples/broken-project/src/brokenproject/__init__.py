@@ -1,0 +1,1 @@
+"""Deliberately broken example package."""
