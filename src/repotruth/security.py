@@ -19,6 +19,7 @@ import re
 import signal
 import stat
 import subprocess
+import sys
 from pathlib import Path
 
 MAX_FILE_BYTES = 1_000_000  # 1 MB per file is plenty for docs/config/source heads
@@ -181,14 +182,14 @@ def run_command(argv: list[str], cwd: Path, timeout: float = 30.0) -> tuple[int 
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
-            start_new_session=(os.name == "posix"),
+            start_new_session=(sys.platform != "win32"),
         )
     except OSError as exc:
         return None, f"could not start: {exc.strerror or exc}"
     try:
         stdout, stderr = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
-        if os.name == "posix":
+        if sys.platform != "win32":
             try:
                 os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
             except (ProcessLookupError, PermissionError, OSError):
