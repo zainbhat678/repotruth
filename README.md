@@ -7,6 +7,8 @@
 ![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-informational)
 ![Zero runtime dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 
+![RepoTruth demo: scanning a repository and catching broken README claims](docs/assets/demo.gif)
+
 RepoTruth checks whether a software repository actually delivers what its
 documentation promises. It connects README claims to evidence in the
 repository itself: package metadata, entry points, CLI implementations,
